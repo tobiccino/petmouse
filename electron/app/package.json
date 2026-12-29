@@ -1,0 +1,13 @@
+{
+  "name": "petmouse",
+  "productName": "PetMouse",
+  "version": "3.0.0",
+  "author": "Tobiccino",
+  "license": "MIT",
+  "funding": "https://ko-fi.com/tobiccino",
+  "repository": "github:tobiccino/petmouse",
+  "description": "Thú cưng theo con trỏ",
+  "main": "main.cjs",
+  "type": "module",
+  "private": true
+}

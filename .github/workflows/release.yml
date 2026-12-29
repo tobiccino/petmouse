@@ -1,0 +1,77 @@
+name: Test and release PetMouse
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: electron/package-lock.json
+      - name: Match release tag to app version
+        if: github.ref_type == 'tag'
+        run: |
+          version=$(node -p "require('./electron/app/package.json').version")
+          [[ "$GITHUB_REF_NAME" == "v$version" ]]
+      - run: npm ci --prefix electron
+      - run: npm test --prefix electron
+      - run: swift test
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        if: github.event_name != 'pull_request'
+        with:
+          dotnet-version: '10.0.x'
+      - name: Package macOS arm64 and cross-build Windows x64
+        if: github.event_name != 'pull_request'
+        run: npm run dist --prefix electron
+      - name: Verify release archives
+        if: github.event_name != 'pull_request'
+        working-directory: dist/Electron
+        run: |
+          unzip -tq PetMouse-macOS-arm64.zip
+          unzip -tq PetMouse-Windows-x64.zip
+          shasum -a 256 PetMouse-macOS-arm64.zip PetMouse-Windows-x64.zip > SHA256SUMS
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: github.event_name != 'pull_request'
+        with:
+          name: petmouse
+          path: |
+            dist/Electron/PetMouse-*.zip
+            dist/Electron/SHA256SUMS
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  release:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: petmouse
+      - name: Publish verified ZIPs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum --check SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --title "PetMouse $GITHUB_REF_NAME" --generate-notes \
+            --notes "macOS: Apple Silicon, ad hoc signed, not notarized. Windows: x64, unsigned; extract the entire folder before running PetMouse.exe." \
+            PetMouse-macOS-arm64.zip PetMouse-Windows-x64.zip SHA256SUMS

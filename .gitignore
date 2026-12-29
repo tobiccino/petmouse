@@ -1,0 +1,12 @@
+.build/
+.swiftpm/
+dist/
+.DS_Store
+.env
+.env.*
+*.p12
+*.pfx
+*.pem
+*.key
+*.log
+node_modules/

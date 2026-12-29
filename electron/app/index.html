@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:"
+    />
+    <title>PetMouse</title>
+    <link rel="stylesheet" href="ui.css" />
+  </head>
+  <body>
+    <header>
+      <button id="brand" data-action="home">
+        <canvas data-pet="2" data-pose="portrait"></canvas>PetMouse
+      </button>
+      <nav></nav>
+      <div id="tools"></div>
+    </header>
+    <main></main>
+    <div id="toast" role="status" hidden></div>
+    <script type="module" src="ui.js"></script>
+  </body>
+</html>

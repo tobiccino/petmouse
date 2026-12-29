@@ -1,0 +1,4 @@
+node_modules/
+.native/
+bridge/bin/
+bridge/obj/
