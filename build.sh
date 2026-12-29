@@ -13,7 +13,7 @@ for n in 16 32 128 256 512; do
     sips -z "$((n*2))" "$((n*2))" .build/Icon.png --out "$icons/icon_${n}x${n}@2x.png" >/dev/null
 done
 iconutil -c icns "$icons" -o "$app/Contents/Resources/PetMouse.icns"
-cp ThirdParty/MeowCursor.LICENSE.txt "$app/Contents/Resources/"
+cp LICENSE "$app/Contents/Resources/PetMouse.LICENSE.txt"
 cp Info.plist "$app/Contents/"
 cp "$bin_dir/PetMouse" "$app/Contents/MacOS/"
 cp .build/MeowPets.png .build/Moves.png .build/Pets.png .build/Cat.png dist/

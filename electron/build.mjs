@@ -53,10 +53,9 @@ async function build(platform) {
   const dir = resolve(".native", mac ? "mac" : "win");
   mkdirSync(dir, { recursive: true });
   let helper = join(dir, mac ? "Input" : "Input.exe");
-  const resources = [helper, resolve("../ThirdParty/MeowCursor.LICENSE.txt")];
   const license = join(dir, "PetMouse.LICENSE.txt");
   copyFileSync(resolve("../LICENSE"), license);
-  resources.push(license);
+  const resources = [helper, license];
   if (mac) {
     // Electron 45 downloads its runtime (including Chromium notices) lazily.
     require("electron");

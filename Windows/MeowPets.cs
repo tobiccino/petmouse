@@ -1,7 +1,7 @@
 namespace PetMouse;
 
 // Adapted from Lergo55/meow-cursor, src/shared/petRenderer.js (MIT).
-// See ThirdParty/MeowCursor.LICENSE.txt. Coordinates are local to each part.
+// See LICENSE. Coordinates are local to each part.
 partial class Art
 {
     void solid(GraphicsPath shape, int fill)

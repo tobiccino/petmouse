@@ -23,4 +23,4 @@ notice('microsoft.windowsdesktop.app.runtime.win-x64','LICENSE','Desktop-LICENSE
 JS
 
 cd "$out"
-zip -q -j ../PetMouse-Windows-x64.zip PetMouse.exe README.md NAudio.LICENSE.txt MeowCursor.LICENSE.txt NET-LICENSE.txt NET-NOTICES.txt Desktop-LICENSE.txt
+zip -q -j ../PetMouse-Windows-x64.zip PetMouse.exe README.md NAudio.LICENSE.txt PetMouse.LICENSE.txt NET-LICENSE.txt NET-NOTICES.txt Desktop-LICENSE.txt

@@ -16,4 +16,4 @@ Giải nén toàn bộ **PetMouse-Windows-x64.zip** vào một thư mục có qu
 
 Bản này biên dịch chéo trên macOS, chưa chạy thử trên Windows. Có kèm .NET Windows Desktop và NAudio. Xem các tệp giấy phép đi kèm.
 
-Thư viện có 33 thú cưng. Corgi, Shiba Inu, Gấu trúc đỏ, Cáo đỏ, Hamster và Thỏ bông được chuyển từ MeowCursor của Lergo55 theo giấy phép MIT (MeowCursor.LICENSE.txt).
+Thư viện có 33 thú cưng. Corgi, Shiba Inu, Gấu trúc đỏ, Cáo đỏ, Hamster và Thỏ bông được chuyển từ MeowCursor của Lergo55 theo giấy phép MIT (PetMouse.LICENSE.txt).

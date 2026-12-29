@@ -18,4 +18,4 @@
 
 ## 2.1.1
 
-- Native Swift and WinForms editions. The 2.1 series added six pets adapted from [MeowCursor](ThirdParty/MeowCursor.LICENSE.txt).
+- Native Swift and WinForms editions. The 2.1 series added six pets adapted from [MeowCursor](https://github.com/Lergo55/meow-cursor/tree/628a56574b9fb72641bfe6cf67e670fbc4bda783) ([MIT](LICENSE)).

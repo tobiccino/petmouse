@@ -1,7 +1,7 @@
 import AppKit
 
 // Adapted from Lergo55/meow-cursor, src/shared/petRenderer.js (MIT).
-// See ThirdParty/MeowCursor.LICENSE.txt. Coordinates are local to each part.
+// See LICENSE. Coordinates are local to each part.
 extension Art {
   func meowEyes(_ move: Move, small: Bool) {
     let y: CGFloat = small ? -4.2 : -0.6

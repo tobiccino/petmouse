@@ -8,7 +8,7 @@ Thú cưng đi cạnh con trỏ trên macOS 13 trở lên. Mở `dist/PetMouse.a
 
 ![Sáu pet mới](assets/MeowPets.png)
 
-Bản 2.1 bổ sung Corgi, Shiba Inu, Gấu trúc đỏ, Cáo đỏ, Hamster và Thỏ bông, chuyển từ [MeowCursor của Lergo55](https://github.com/Lergo55/meow-cursor/tree/628a56574b9fb72641bfe6cf67e670fbc4bda783) theo [giấy phép MIT](../ThirdParty/MeowCursor.LICENSE.txt). Màu sắc, hình vẽ vector và tiếng kêu đã được điều chỉnh cho bộ chuyển động của PetMouse. Mã 0–26 không thay đổi, các mẫu mới dùng mã 27–32 trên cả hai nền tảng.
+Bản 2.1 bổ sung Corgi, Shiba Inu, Gấu trúc đỏ, Cáo đỏ, Hamster và Thỏ bông, chuyển từ [MeowCursor của Lergo55](https://github.com/Lergo55/meow-cursor/tree/628a56574b9fb72641bfe6cf67e670fbc4bda783) theo [giấy phép MIT](../LICENSE). Màu sắc, hình vẽ vector và tiếng kêu đã được điều chỉnh cho bộ chuyển động của PetMouse. Mã 0–26 không thay đổi, các mẫu mới dùng mã 27–32 trên cả hai nền tảng.
 
 ![33 thú cưng](assets/Pets.png)
 
